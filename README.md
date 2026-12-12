@@ -50,14 +50,30 @@ pytest -q
 
 ## Results
 
-> Run notebook 03 and paste the numbers here.
+Run on Databricks Free Edition (serverless compute) against the full Olist dataset.
 
 | Metric | Value |
 |---|---|
-| Orders / customers processed | |
-| One-time buyers | |
-| Avg review score, on time vs 8+ days late | |
-| Customers in the "Lost" RFM segment | |
+| Orders in `gold.fact_orders` | 99,441 |
+| Customers scored in `gold.customer_rfm` (unique customers with a delivered order) | 93,358 |
+| One-time buyers | about 97% |
+| Avg review score, delivered on time or early (89,018 orders) | 4.29 |
+| Avg review score, 1-3 days late (1,841 orders) | 3.30 |
+| Avg review score, 4-7 days late (1,740 orders) | 2.10 |
+| Avg review score, 8+ days late (2,765 orders) | 1.69 |
+
+RFM segments (revenue in BRL):
+
+| Segment | Customers | Revenue |
+|---|---|---|
+| Lost | 36,349 | 5,072,412 |
+| New customers | 36,141 | 5,069,323 |
+| Needs attention | 18,067 | 2,351,354 |
+| Loyal / At risk | 1,600 | 403,251 |
+| Champions | 1,201 | 325,158 |
+
+**Takeaways:** review scores fall from 4.29 to 1.69 as delivery slips past 8 days, and almost
+all customers never return, so retention and delivery reliability are the biggest levers.
 
 ## Design decisions
 
